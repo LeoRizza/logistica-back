@@ -1,6 +1,6 @@
 import { BaseService } from './baseService';
 import { ServiceResponse } from '../types/index';
-import { Trip, FuelLog } from '@prisma/client';
+import { Trip, FuelLog, TripExpense, CompanyExpense } from '@prisma/client';
 
 /**
  * Dashboard Service
@@ -136,7 +136,7 @@ export class DashboardService extends BaseService {
 
       // Calcular ingresos brutos (gross revenue)
       let grossRevenue = 0;
-      trips.forEach(trip => {
+      trips.forEach((trip: Trip) => {
         if (trip.loaded_weight_kg && trip.rate_per_kg) {
           grossRevenue += trip.loaded_weight_kg * trip.rate_per_kg;
         } else if (trip.estimated_cost) {
@@ -149,7 +149,7 @@ export class DashboardService extends BaseService {
       let totalPerDiemsDelivered = 0;
       let totalUnforeseeExpenses = 0;
 
-      trips.forEach(trip => {
+      trips.forEach((trip: Trip) => {
         // El costo del viaje es el pago al chofer (actual_cost)
         if (trip.actual_cost) {
           totalAmountToPay += trip.actual_cost;
@@ -160,7 +160,7 @@ export class DashboardService extends BaseService {
       });
 
       // Sumar gastos de viaje (TripExpense)
-      tripExpenses.forEach(expense => {
+      tripExpenses.forEach((expense: TripExpense) => {
         totalUnforeseeExpenses += expense.amount;
       });
 
@@ -229,7 +229,7 @@ export class DashboardService extends BaseService {
       let total = 0;
       const byCategory: Record<string, number> = {};
 
-      expenses.forEach(expense => {
+      expenses.forEach((expense: CompanyExpense) => {
         total += expense.amount;
 
         if (!byCategory[expense.category]) {
@@ -240,7 +240,7 @@ export class DashboardService extends BaseService {
 
       // Sumar costos de combustible
       let fuelTotal = 0;
-      fuelLogs.forEach(fuelLog => {
+      fuelLogs.forEach((fuelLog: FuelLog) => {
         fuelTotal += fuelLog.total_cost;
       });
 
@@ -253,7 +253,7 @@ export class DashboardService extends BaseService {
 
       // Redondear todos los valores
       const roundedByCategory: Record<string, number> = {};
-      Object.entries(byCategory).forEach(([category, amount]) => {
+      Object.entries(byCategory).forEach(([category, amount]: [string, number]) => {
         roundedByCategory[category] = parseFloat(amount.toFixed(2));
       });
 
