@@ -81,7 +81,7 @@ class SettlementService extends BaseService {
         distance_km: distanceKm,
         tripExpenses: (trip.tripExpenses || []).map((expense: TripExpense) => ({
           id: expense.id,
-          description: expense.description,
+          description: expense.description ?? 'Gasto imprevisto',
           amount: expense.amount ?? 0,
         })),
       };
