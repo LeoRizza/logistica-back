@@ -16,6 +16,12 @@ export interface SettlementCalculationInput {
   end_date: string; // ISO format: YYYY-MM-DD
 }
 
+export interface TripExpenseDetail {
+  id: string;
+  description: string;
+  amount: number;
+}
+
 export interface TripSummary {
   id: string;
   date: string;
@@ -23,7 +29,9 @@ export interface TripSummary {
   estimated_cost: number;
   actual_cost: number;
   tripExpenses_total: number;
+  per_diems_delivered: number;
   distance_km?: number;
+  tripExpenses?: TripExpenseDetail[];
 }
 
 export interface SettlementData {

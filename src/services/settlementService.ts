@@ -48,7 +48,9 @@ class SettlementService extends BaseService {
         deleted_at: null,
       },
       include: {
-        tripExpenses: true,
+        tripExpenses: {
+          where: { deleted_at: null },
+        },
       },
       orderBy: {
         scheduled_date: 'asc',
@@ -77,6 +79,11 @@ class SettlementService extends BaseService {
         tripExpenses_total: tripExpensesTotal,
         per_diems_delivered: perDiemsDelivered,
         distance_km: distanceKm,
+        tripExpenses: (trip.tripExpenses || []).map((expense: TripExpense) => ({
+          id: expense.id,
+          description: expense.description,
+          amount: expense.amount ?? 0,
+        })),
       };
     });
 

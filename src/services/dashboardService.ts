@@ -164,8 +164,9 @@ export class DashboardService extends BaseService {
         totalUnforeseeExpenses += expense.amount;
       });
 
-      // Calcular total de costos
-      const totalTripCosts = totalAmountToPay + totalPerDiemsDelivered + totalUnforeseeExpenses;
+      // Los viáticos y gastos imprevistos se descuentan luego de los honorarios del chofer;
+      // el costo operativo real del viaje para la empresa es únicamente actual_cost (totalAmountToPay).
+      const totalTripCosts = totalAmountToPay;
 
       // Calcular ingreso neto operativo
       const netIncome = grossRevenue - totalTripCosts;
